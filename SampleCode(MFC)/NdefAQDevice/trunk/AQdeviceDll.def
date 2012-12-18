@@ -1,0 +1,76 @@
+; AQdeviceDll.def : Declares the module parameters for the DLL.
+
+LIBRARY      "AQdeviceDll"
+DESCRIPTION  'AQdeviceDll Windows Dynamic Link Library'
+
+EXPORTS
+    ; Explicit exports can go here
+	
+	AQNFCManager			@1
+	AQNFCDestroy			@2
+	
+	SetNFCCardMode				@3
+	SetNFCReaderMode			@4
+	SetNFCP2PMode				@5
+
+	ModeReset_init				@6
+	GetNFCCommandErrorData		@7
+	PollingStart				@8
+	PollingReStart				@9
+	PollingStop					@10
+	SESSIONClose				@11
+	AQDeviceVersion				@12
+	NfcApduCommand				@13
+	NDEFDataWrite				@14
+	NDEFDataRead				@15
+	JEWELTOPAZCmdResp			@16
+	ISO15693CmdResp				@17
+	
+	ISO7816Open				@18
+	ISO7816Close			@19
+	ISO7816CmdResp			@20
+
+	NFCIp1Send				@21
+	NPPServer				@22
+	NPPClient				@23
+
+	MIFAREAuth				@24
+	MIFARERead				@25
+	MIFAREWrite				@26
+	
+	getInstance				@27
+	ReleaseInstance			@28
+	initDevice				@29
+	SetFirstNFCCardModeSetting				@30
+	SetFirstNFCReaderModeSetting			@31
+	SetFirstNFCP2PModeSetting				@32
+	
+	NDEFUriParser					@33
+	NDEFMifareUriParser				@34
+	NDEFMediaTextParser				@35
+	NDEFMediaApplicationParser		@36
+	
+	ActiveUriDataWrite					@37
+	ActiveMifareUriDataWrite			@38
+	ActiveMediaTextDataWrite			@39
+	ActiveMediaApplicationDataWrite		@40
+	ActiveExternalDataWrite				@41
+	
+	GetSamCount		@42
+	AQAuthSamInit	@43
+	AQAuthVerify	@44
+	
+	GetParameter	@45
+	SetParameter	@46
+	
+	CommandNFCData	@47
+	AQDeviceNFCData @48
+	
+	NFCDataParser	@49
+	
+	SetFirmwareUpdateMode	@50
+	FWUpdateRequest			@51
+	FWUpdateStart			@52
+	FWUpdateRun				@53
+	FWUpdateStop			@54
+

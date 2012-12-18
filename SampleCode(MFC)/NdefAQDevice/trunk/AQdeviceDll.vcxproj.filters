@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="소스 파일">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="헤더 파일">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="리소스 파일">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    </Filter>
+    <Filter Include="AQDevice">
+      <UniqueIdentifier>{fea0dcf0-9a09-48a9-8f44-25bcea2ee7b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AQDevice\Header Files">
+      <UniqueIdentifier>{aea91c41-b0f5-46bb-b28e-bcd4c22b13c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AQDevice\Source Files">
+      <UniqueIdentifier>{b1133a22-ef89-4dbb-ac2b-668b523abe4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Serial">
+      <UniqueIdentifier>{4787dac4-c445-43cc-8a0b-486e3fc10bd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Serial\Header Files">
+      <UniqueIdentifier>{f44dbca7-a555-48c4-8deb-03647230fefe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Serial\Source Files">
+      <UniqueIdentifier>{6ef51a04-8bb9-4e52-a184-27f63ef3da61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseClass">
+      <UniqueIdentifier>{074ea81f-1eef-44cf-a0db-1b0850594fdb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseClass\Header Files">
+      <UniqueIdentifier>{d7d936d7-141d-480f-8bc9-67a56151e9c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BaseClass\Source Files">
+      <UniqueIdentifier>{fa4e42b6-25a6-42ef-90e7-e64f57d34bcc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AQNFCParser">
+      <UniqueIdentifier>{5a950d06-0c2f-4cf1-9c09-400aac431766}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AQNFCParser\Header Files">
+      <UniqueIdentifier>{aa3ca43a-c961-4eb4-8c06-ad1322eeb23c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AQNFCParser\Source Files">
+      <UniqueIdentifier>{62ba7af4-1da7-4510-a5b8-301e6b9770dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HelpClass">
+      <UniqueIdentifier>{bc2817ac-cbd7-4746-b7b7-ef82b18146c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HelpClass\Header Files">
+      <UniqueIdentifier>{5f101c2b-600c-44ff-9617-78a33e231b97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HelpClass\Source Files">
+      <UniqueIdentifier>{e9dd81a6-f182-443d-b798-6cf5e06f6411}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GlobalApi">
+      <UniqueIdentifier>{95a17998-381f-4f40-9e63-7647f143a1ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GlobalApi\Header Files">
+      <UniqueIdentifier>{a9835801-8c67-4a65-bd13-9915ac838367}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GlobalApi\Source Files">
+      <UniqueIdentifier>{6edae647-91b4-4ffe-a595-4fa7fe9beb97}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AQdeviceDll.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="AQDevice\DeviceCmd.cpp">
+      <Filter>AQDevice\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Serial\Serial.cpp">
+      <Filter>Serial\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseClass\GEvent.cpp">
+      <Filter>BaseClass\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseClass\GThread.cpp">
+      <Filter>BaseClass\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseClass\Synchronization.cpp">
+      <Filter>BaseClass\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AQNFCParser\AQNFCParser.cpp">
+      <Filter>AQNFCParser\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HelpClass\TypeChangeHelp.cpp">
+      <Filter>HelpClass\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GlobalApi\GAFileStream.cpp">
+      <Filter>GlobalApi\Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="AQdeviceDll.def">
+      <Filter>소스 파일</Filter>
+    </None>
+    <None Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AQdeviceDll.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="AQDevice\AQCmdformat.h">
+      <Filter>AQDevice\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AQDevice\AQDevice.h">
+      <Filter>AQDevice\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AQDevice\DeviceCmd.h">
+      <Filter>AQDevice\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Serial\Serial.h">
+      <Filter>Serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClass\BaseClass.h">
+      <Filter>BaseClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClass\GEvent.h">
+      <Filter>BaseClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClass\GThread.h">
+      <Filter>BaseClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClass\Synchronization.h">
+      <Filter>BaseClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseClass\Thread.h">
+      <Filter>BaseClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AQNFCParser\AQNFCParser.h">
+      <Filter>AQNFCParser\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpClass\TypeChangeHelp.h">
+      <Filter>HelpClass\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GlobalApi\GAFileStream.h">
+      <Filter>GlobalApi\Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="AQdeviceDll.rc">
+      <Filter>리소스 파일</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
