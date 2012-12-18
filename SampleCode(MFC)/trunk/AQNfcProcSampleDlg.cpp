@@ -244,7 +244,44 @@ DWORD  CAQNfcProcSampleDlg::ReaderEventMessage(AQEventReaderKind::Enum readkind,
 				}break;
 			case ReaderModeDiscovered::MifareEtcTag:
 				{
-					TransferMessage(_T("MifareEtcTag"), TMFlagL::TMFL_0, TMFlagH::TMFH_6);
+					TransferMessage(_T("MifareEtcTag"));
+
+					// 받은 데이터 길이
+					byte RespData[MAX_COMMANDDATA];
+					//받은 데이터 길이
+					int Resplen=MAX_COMMANDDATA;
+					memset(&RespData[0], NULL, MAX_COMMANDDATA);
+					int datapos = 0;
+					error = AQDevice.MIFARERead(0, 4, &RespData[datapos], Resplen);
+					if(error!=AQErrorCode::Any_Ok)
+					{
+						break;
+					}
+					if(RespData[0] == 0x03)
+					{
+						datapos+=Resplen;
+						int readlen = RespData[1]+3;
+						for (int i = 8; ; i+=4)
+						{
+							error = AQDevice.MIFARERead(0, i, &RespData[datapos], Resplen);
+							if(error!=AQErrorCode::Any_Ok)
+							{
+								break;
+							}
+							datapos+=Resplen;
+							if(datapos > readlen)
+								break;
+						}
+						if(error==AQErrorCode::Any_Ok)
+						{
+							UINT len = datapos;
+							TransferMessage(&RespData[0], len, TMFlagL::TMFL_0, TMFlagH::TMFH_6);
+						}
+					}
+					else
+					{
+						TransferMessage(_T("Not Mifare Format!!"));
+					}
 
 				}break;
 			case ReaderModeDiscovered::Mifare1k4k:
@@ -469,37 +506,21 @@ LRESULT CAQNfcProcSampleDlg::OnIpcAtomMessage(WPARAM wParam, LPARAM lParam)
 	case TMFlagH::TMFH_6:
 		{
 			// 받은 데이터 길이
-			byte RespData[MAX_COMMANDDATA];
-			//받은 데이터 길이
-			int Resplen=MAX_COMMANDDATA;
-			memset(&RespData[0], NULL, MAX_COMMANDDATA);
-			int datapos = 0;
-			error = AQDevice.MIFARERead(0, 4, &RespData[datapos], Resplen);
-			if(error!=AQErrorCode::Any_Ok)
-			{
-				break;
-			}
-			if(RespData[0] == 0x03)
-			{
-				datapos+=Resplen;
-				int readlen = RespData[1]+3;
-				for (int i = 8; ; i+=4)
-				{
-					error = AQDevice.MIFARERead(0, i, &RespData[datapos], Resplen);
-					if(error!=AQErrorCode::Any_Ok)
-					{
-						break;
-					}
-					datapos+=Resplen;
-				}
+			byte vc_b[MAX_COMMANDDATA]={0,}; 
+			byte* data = (byte*)lParam;
+			UINT len;
+			memcpy(&len, &data[0], 4);
+			memcpy(&vc_b[0], &data[4], len);
+			delete data;
 
-				TransferMessage(_T("MifareEtcTag"));
+			if(vc_b[0] == 0x03)
+			{
 				//타입 카드 Read 했을 경우
-				int lenless = RespData[1];
+				int lenless = vc_b[1];
 				int pos = 2;
 
 				CString strvalue;
-				strvalue.Format(_T("받은Hex Data : %s"), byteToHexbyteValue(&RespData[pos], lenless));
+				strvalue.Format(_T("받은Hex Data : %s"), byteToHexbyteValue(&vc_b[pos], lenless));
 				TransferMessage(strvalue);
 
 				while (TRUE)
@@ -507,7 +528,7 @@ LRESULT CAQNfcProcSampleDlg::OnIpcAtomMessage(WPARAM wParam, LPARAM lParam)
 					int temppos = 0;
 					byte ParserTemp11[MAX_COMMANDDATA];
 					int ParserTemp11len=MAX_COMMANDDATA;
-					AQErrorCode::Enum er = AQDevice.NFCDataParser(&RespData[pos], lenless, temppos, ParserTemp11, ParserTemp11len);
+					AQErrorCode::Enum er = AQDevice.NFCDataParser(&vc_b[pos], lenless, temppos, ParserTemp11, ParserTemp11len);
 					if(er == AQErrorCode::Any_Ok)
 					{
 						TransferMessage(ParserTemp11, ParserTemp11len);
