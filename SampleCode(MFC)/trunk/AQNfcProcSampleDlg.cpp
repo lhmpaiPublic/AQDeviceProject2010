@@ -786,7 +786,7 @@ BOOL CAQNfcProcSampleDlg::NfcStartMode(BYTE StartMode)
 BOOL CAQNfcProcSampleDlg::initAQNafcModeul()
 {
 #ifdef _DEBUG
-	if(AQDevice.initAQdeviceCmd(m_hWnd, _T("AQdeviceDll_Debug.dll")))
+	if(AQDevice.initAQdeviceCmd(m_hWnd, _T("AQdeviceDll_Logfile.dll")))
 	{
 #else
 	if(AQDevice.initAQdeviceCmd(m_hWnd, _T("AQdeviceDll.dll")))
